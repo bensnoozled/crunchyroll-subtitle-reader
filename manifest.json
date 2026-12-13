@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Crunchyroll Subtitle Reader",
+  "version": "0.1.0",
+  "description": "Pauses Crunchyroll on each subtitle line, reads it aloud, then resumes.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.crunchyroll.com/*"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "js": ["inject.js"]
+    },
+    {
+      "matches": ["https://www.crunchyroll.com/*"],
+      "run_at": "document_start",
+      "js": ["content.js"]
+    }
+  ]
+}
